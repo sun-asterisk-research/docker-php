@@ -6,11 +6,11 @@ FROM php:8.1.34-cli-bookworm
 # reusing the official configure options and compiler flags
 COPY patches /usr/local/share/php-patches
 
-LABEL io.github.sun-asterisk-research.php.patches="1d7dec178a094e6e75b229ce22754045f8c6070a"
+LABEL io.github.sun-asterisk-research.php.patches="1d7dec178a094e6e75b229ce22754045f8c6070a,13c4db2987098737278ef78849bb791866021c3c,7b2a39410308db2c5db21cfe51920a54d2682324,6f0dc94024190d69b7281c4f0d6b1891c7547a61"
 
 RUN set -eux \
     && cd /usr/local/share/php-patches \
-    && echo "c85ad0fddcbff7f2318617eeaa54d271135463b5bf70a01228447e3ed78de96e  php-8.1.34-CVE-2026-109618-109619.patch" | sha256sum -c - \
+    && echo "311720903f0c72f796c59197b835eeeb4fed4f318fe3290f8e5c13482263ffd1  php-8.1.34-security-backports.patch" | sha256sum -c - \
     && savedAptMark="$(apt-mark showmanual)" \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -32,7 +32,7 @@ RUN set -eux \
     && docker-php-source extract \
     && cd /usr/src/php \
     && if [ -f /usr/local/share/php-patches/base/apply.sh ]; then sh /usr/local/share/php-patches/base/apply.sh; fi \
-    && patch -p1 < /usr/local/share/php-patches/php-8.1.34-CVE-2026-109618-109619.patch \
+    && patch -p1 < /usr/local/share/php-patches/php-8.1.34-security-backports.patch \
     && eval "./configure $configure_options" \
     && make -j "$(nproc)" \
     && find -type f -name '*.a' -delete \
