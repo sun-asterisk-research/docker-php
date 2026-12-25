@@ -170,6 +170,16 @@ Every image built from this repository runs a PHP fixed for PHP2Shell:
   docker run --rm sunasteriskrnd/php:8.1 ls /usr/local/share/php-patches
   ```
 
+The 8.1 images also carry these backports from the PHP 8.2 branch. Their label lists every php-src commit applied, separated by commas:
+
+| CVE | php-src commit | What it fixes |
+|---|---|---|
+| CVE-2026-129291 | `13c4db2987098737278ef78849bb791866021c3c` | PHP-FPM worker can escalate to root when `catch_workers_output` is on |
+| CVE-2026-127960 | `7b2a39410308db2c5db21cfe51920a54d2682324` | HTTP response with a heavily folded header keeps the CPU busy |
+| CVE-2024-8928 | `6f0dc94024190d69b7281c4f0d6b1891c7547a61` | Temporary files stay on disk when a request ends abnormally |
+
+The last one is adapted: PHP 8.1 has no hard memory limit, but the PHP2Shell backport ends the process on every exhausted `memory_limit`, so the cleanup runs there. It also resets the uploaded files table after freeing it, as PHP 8.2 does. The 8.0 and 7.4 images do not have this fix.
+
 PHP 8.1, 8.0 and 7.4 receive no other security fixes. Migrate to a supported PHP version.
 
 Tags for 8.1 and 8.2 on Debian buster and bullseye and on Alpine 3.16 and 3.17 (for example `8.2-fpm-bullseye` or `8.1-cli-alpine3.17`) are no longer updated and **remain vulnerable**. The same applies to the version-less `cli-alpine3.16`, `fpm-alpine3.16` and `nginx-alpine3.16` tags. Switch to one of the bases listed above.
