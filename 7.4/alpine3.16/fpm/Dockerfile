@@ -6,11 +6,11 @@ FROM php:7.4.33-fpm-alpine3.16
 # reusing the official configure options and compiler flags
 COPY patches /usr/local/share/php-patches
 
-LABEL io.github.sun-asterisk-research.php.patches="712e60f9edfd03f0960fc4fc3c2c375f42b90aa2"
+LABEL io.github.sun-asterisk-research.php.patches="712e60f9edfd03f0960fc4fc3c2c375f42b90aa2,6f0dc94024190d69b7281c4f0d6b1891c7547a61"
 
 RUN set -eux \
     && cd /usr/local/share/php-patches \
-    && echo "5fe57ca6ee96d59b36c6e0ca842843c50884f177bef1e85234cf669b577f5e48  php-7.4.33-CVE-2026-109618-109619.patch" | sha256sum -c - \
+    && echo "f07e780fc2d9226d642472144ba0e22784e8cc209f865bd304cc5d550478e381  php-7.4.33-security-backports.patch" | sha256sum -c - \
     && apk add --no-cache --virtual .php-rebuild-deps \
         $PHPIZE_DEPS \
         argon2-dev \
@@ -35,7 +35,7 @@ RUN set -eux \
     && docker-php-source extract \
     && cd /usr/src/php \
     && if [ -f /usr/local/share/php-patches/base/apply.sh ]; then sh /usr/local/share/php-patches/base/apply.sh; fi \
-    && patch -p1 < /usr/local/share/php-patches/php-7.4.33-CVE-2026-109618-109619.patch \
+    && patch -p1 < /usr/local/share/php-patches/php-7.4.33-security-backports.patch \
     && eval "./configure $configure_options" \
     && make -j "$(nproc)" \
     && find -type f -name '*.a' -delete \
