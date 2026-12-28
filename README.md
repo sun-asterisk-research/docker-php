@@ -170,15 +170,15 @@ Every image built from this repository runs a PHP fixed for PHP2Shell:
   docker run --rm sunasteriskrnd/php:8.1 ls /usr/local/share/php-patches
   ```
 
-The 8.1 images also carry these backports from the PHP 8.2 branch. Their label lists every php-src commit applied, separated by commas:
+The 8.1 and 7.4 images also carry backports from the PHP 8.2 branch. Their label lists every php-src commit applied, separated by commas:
 
-| CVE | php-src commit | What it fixes |
-|---|---|---|
-| CVE-2026-129291 | `13c4db2987098737278ef78849bb791866021c3c` | PHP-FPM worker can escalate to root when `catch_workers_output` is on |
-| CVE-2026-127960 | `7b2a39410308db2c5db21cfe51920a54d2682324` | HTTP response with a heavily folded header keeps the CPU busy |
-| CVE-2024-8928 | `6f0dc94024190d69b7281c4f0d6b1891c7547a61` | Temporary files stay on disk when a request ends abnormally |
+| CVE | php-src commit | Images | What it fixes |
+|---|---|---|---|
+| CVE-2026-129291 | `13c4db2987098737278ef78849bb791866021c3c` | 8.1 | PHP-FPM worker can escalate to root when `catch_workers_output` is on |
+| CVE-2026-127960 | `7b2a39410308db2c5db21cfe51920a54d2682324` | 8.1 | HTTP response with a heavily folded header keeps the CPU busy |
+| CVE-2024-8928 | `6f0dc94024190d69b7281c4f0d6b1891c7547a61` | 8.1, 7.4 | Temporary files stay on disk when a request ends abnormally |
 
-The last one is adapted: PHP 8.1 has no hard memory limit, but the PHP2Shell backport ends the process on every exhausted `memory_limit`, so the cleanup runs there. It also resets the uploaded files table after freeing it, as PHP 8.2 does. The 8.0 and 7.4 images do not have this fix.
+The first two do not affect PHP 7.4. The last one is adapted: PHP 8.1 and 7.4 have no hard memory limit, but the PHP2Shell backport ends the process on every exhausted `memory_limit`, so the cleanup runs there. It also resets the uploaded files table after freeing it, as PHP 8.2 does. The 8.0 images do not have this fix.
 
 PHP 8.1, 8.0 and 7.4 receive no other security fixes. Migrate to a supported PHP version.
 
